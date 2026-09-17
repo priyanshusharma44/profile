@@ -54,6 +54,8 @@
     particles();
     parallaxEffect();
     rippleInit();
+    portfolioTabs();
+    projectModal();
     new WOW().init();
 
   });
@@ -512,6 +514,51 @@
         $(this).find('.st-to-right').css('transform', `translateX(${miniEffectPixel}px)`);
         $(this).css('background-position', `center -${largeEffectPixel}px`);
       }
+    });
+  }
+
+  /*--------------------------------------------------------------
+    14. Portfolio Tabs (Coding / Graphics)
+  --------------------------------------------------------------*/
+  function portfolioTabs() {
+    $('.st-portfolio-filter-btn').on('click', function () {
+      var filter = $(this).data('filter');
+      $('.st-portfolio-filter-btn').removeClass('active');
+      $(this).addClass('active');
+      if (filter === 'coding') {
+        $('#portfolio-graphics').hide();
+        $('#portfolio-coding').fadeIn(300);
+      } else {
+        $('#portfolio-coding').hide();
+        $('#portfolio-graphics').fadeIn(300);
+      }
+    });
+  }
+
+  /*--------------------------------------------------------------
+    15. Project Modal (photo + name + desc + URL)
+  --------------------------------------------------------------*/
+  function projectModal() {
+    function openModal(id) {
+      var $modal = $('#' + id);
+      if (!$modal.length) return;
+      $('.st-project-modal.open').removeClass('open');
+      $modal.addClass('open').attr('aria-hidden', 'false');
+      $('body').addClass('st-modal-open');
+    }
+    function closeModals() {
+      $('.st-project-modal.open').removeClass('open').attr('aria-hidden', 'true');
+      $('body').removeClass('st-modal-open');
+    }
+    $(document).on('click', '.st-coding-item', function (e) {
+      e.preventDefault();
+      openModal($(this).data('modal'));
+    });
+    $(document).on('click', '[data-close-modal]', function () {
+      closeModals();
+    });
+    $(document).on('keydown', function (e) {
+      if (e.key === 'Escape') closeModals();
     });
   }
 })(jQuery); // End of use strict
